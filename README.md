@@ -277,7 +277,7 @@ export default defineConfig([
       },
     ]);
     ```
-6. Обновление prettier.config.js
+6. Обновление prettier.config.js (Этот файл в итоге удалил, настройку смотри ниже)
     ```
     module.exports = {
       singleQuote: true,
@@ -559,4 +559,55 @@ export default defineConfig([
     **Vite**
       * `reactRefresh.configs.vite` обеспечивает правильную работу Fast Refresh
       * `globalIgnores(['dist'])` игнорирует папку сборки
-16. fsdsd
+16. **Установка Prettier**
+    ```
+    yarn add -D --exact prettier
+    ```
+    **Создание конфигурационных файлов**
+    **Файл .prettierrc (или .prettierrc.json)**
+    ```
+    {
+      "semi": true,
+      "singleQuote": true,
+      "jsxSingleQuote": true,
+      "tabWidth": 2,
+      "trailingComma": "es5",
+      "printWidth": 100,
+      "bracketSpacing": true,
+      "arrowParens": "always",
+      "endOfLine": "lf"
+    }
+    ```
+    **Файл .prettierignore**
+    node_modules
+    dist
+    build
+    coverage
+    *.log
+    .env
+    .vscode
+    .idea
+    **Добавление скриптов в package.json**
+    ```
+    "scripts": {
+      "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
+      "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,scss,md}\""
+    }
+    ```
+    **Проверьте настройки VS Code**
+    В файле `.vscode/settings.json:`
+    ```
+    {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true,
+      "editor.codeActionsOnSave": {
+        "source.fixAll": true,
+        "source.fixAll.eslint": true
+      },
+      "prettier.requireConfig": true,
+      "prettier.semi": true,           // Явное указание для Prettier
+      "javascript.format.semicolons": "insert", // Для встроенного форматтера JS
+      "typescript.format.semicolons": "insert"  // Для встроенного форматтера TS
+    }
+    ```
+17. dhhd
