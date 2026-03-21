@@ -610,4 +610,5 @@ export default defineConfig([
       "typescript.format.semicolons": "insert"  // Для встроенного форматтера TS
     }
     ```
-17. dhhd
+17. Проблема с автоподстановкой css свойств в объекты emotion решается установкой расширения vscode-styled-components
+18. ово

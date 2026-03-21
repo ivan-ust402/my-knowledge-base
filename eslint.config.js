@@ -52,6 +52,9 @@ export default defineConfig([
           alwaysTryTypes: true,
           project: ['./tsconfig.node.json', './tsconfig.app.json'],
         },
+        node: {
+          extensions: ['.js', '.jsx', '.ts', '.tsx'],
+        },
       },
     },
     rules: {
@@ -106,6 +109,12 @@ export default defineConfig([
       'import/no-duplicates': 'error',
       'import/no-unresolved': 'error',
       'import/no-named-as-default': 'warn',
+      'import/extensions': ['error', 'ignorePackages', {
+        js: 'never',
+        jsx: 'never',
+        ts: 'never',
+        tsx: 'never',
+      }],
       
       // Accessibility правила для Ant Design компонентов
       'jsx-a11y/alt-text': ['warn', {
